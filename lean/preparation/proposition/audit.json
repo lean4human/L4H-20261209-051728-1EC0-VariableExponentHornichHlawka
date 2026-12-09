@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both constant endpoints and any measurable mixture of the two endpoints qualify. The midpoint can take either admissible value since a singleton is Lebesgue-null.",
+      "clause": "exponent-domain-and-range",
+      "conclusion": "Each admissible p defines a single space whose norm is used for all seven terms. Dependence on p is retained inside the universal assertion.",
+      "definitions": "Set.Ioo (0 : ℝ) 1 is exactly (0,1). Both comparisons are weak, so their conjunction expresses membership in the closed range [1,2].",
+      "dependencies": "Measurability is with respect to Mathlib's Borel measurable space on ℝ. Completed-Lebesgue-measurable exponents admit Borel versions, which can be clamped to [1,2] without changing them almost everywhere.",
+      "hypotheses": "The exponent is measurable and bounded by 1 and 2 on the interval. Its values outside the interval are immaterial to the restricted integral.",
+      "nonvacuity": "The map equal to 1 on t < 1/2 and 2 elsewhere is Borel measurable and obeys the bounds. Constant p = 1 and p = 2 also qualify.",
+      "quantifiers": "The first binder covers every measurable real exponent on the interval, via measurable extensions to ℝ. The range hypothesis holds at each point of that interval.",
+      "scope_and_credit": "The exponent interval and range come from the authors' Problem 3 on p. 5. The two-valued choice is from the later TrureTuring refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint values and all values outside (0,1) disappear under the measure restriction. A function supported on a null subset represents the zero element and has Luxemburg norm zero.",
+      "clause": "representatives",
+      "conclusion": "Replacing p or any member by an almost-everywhere equal admissible representative preserves the modular at each scale, hence preserves membership and each norm in the inequality.",
+      "definitions": "The lower integral uses Lebesgue measure restricted to the open interval. Almost-everywhere equality there is preserved by the absolute power integrand and by finite sums of representatives.",
+      "dependencies": "The correspondence uses the Borel measurability of (0,1), measurable extension and almost-everywhere congruence of the Lebesgue lower integral.",
+      "hypotheses": "A Borel measurable function on the measurable interval extends measurably by a constant. A Lebesgue-completed measurable real function has a Borel measurable representative first.",
+      "nonvacuity": "Restrictions of globally measurable nonzero step functions represent nonzero classes whenever a nonzero step occupies an interval of positive length.",
+      "quantifiers": "Each equivalence class of functions on (0,1) can be tested through any measurable representative on ℝ, because the conclusions are invariant under almost-everywhere equality on the interval.",
+      "scope_and_credit": "The paper uses equivalence classes of measurable functions in §3. The frozen target encodes the real space through representatives, with the same restricted modular for every representative of each class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero function value gives a zero integrand since p(t) ≥ 1. At scale one the expression reduces to the unscaled modular recorded in the frozen manuscript.",
+      "clause": "scaled-modular",
+      "conclusion": "The Lean expression returns the conventional integral of the scaled absolute power and retains the possible value +∞ before the membership condition is imposed.",
+      "definitions": "Lean integrates the nonnegative real power of |f(t)/scale| as an extended nonnegative real. Thus the scaled modular is exactly the displayed modular applied to f divided by the scale.",
+      "dependencies": "Mathlib's restricted Lebesgue measure, lower integral, real powers and ENNReal.ofReal implement the modular. Its explicit formula is independently recorded in the fixed TrureTuring Blueprint, Definition 1.1.",
+      "hypotheses": "Measurability of p and f yields a measurable power integrand. The two definitions that call the modular both require scale strictly positive.",
+      "nonvacuity": "For f identically one and scale one the integrand is one for every admissible p. The interval has Lebesgue measure one, so the modular equals one.",
+      "quantifiers": "For a fixed admissible p, the modular is evaluated on each representative f and at each scale appearing in the membership test and norm set.",
+      "scope_and_credit": "The introductory paragraph to Problem 3 names the space and cites the variable-exponent monograph. The fixed Blueprint makes the Luxemburg convention and the integral formula explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero function has modular zero at every positive scale. Exact modular one is admitted, and the rescaling argument includes that case with scale factor one.",
+      "clause": "membership",
+      "conclusion": "The two membership tests describe the same admissible triples. Convexity of |·| raised to p(t) proves closure under addition by taking the weighted average at the sum of two admissible scales.",
+      "definitions": "The Lean membership predicate is measurability plus a nonempty set of positive scales with modular at most one. This characterizes the usual space of finite modular at some scale.",
+      "dependencies": "The equivalence uses monotonicity of powers at positive scales and monotonicity of the lower integral. Sum closure uses convexity for p(t) ≥ 1.",
+      "hypotheses": "If M is the finite modular at λ, use c = max(1,M). Because p(t) ≥ 1, the modular at cλ is at most M/c ≤ 1. Conversely a unit modular bound is finite.",
+      "nonvacuity": "Bounded measurable step functions lie in the space. Taking scale at least one and at least their bound makes the integrand at most one on the unit-length interval.",
+      "quantifiers": "For every measurable representative f in the space, the positive scale is existential and may depend on f. Each of f, g and h is tested separately with the same p.",
+      "scope_and_credit": "This explicates the function class in Problem 3 using the membership formulation in the frozen manuscript and the fixed Blueprint Definition 1.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infimum need not be a positive admissible scale for the zero function. Its scale set is all positive reals and its infimum is zero, as the Luxemburg definition requires.",
+      "clause": "luxemburg-norm",
+      "conclusion": "For all seven functions the real sInf is the intended infimum of a nonempty set bounded below. The norm comparison therefore uses well-defined real values.",
+      "definitions": "The set whose real infimum Lean takes consists exactly of positive scales satisfying the unit bound for the power modular. This is the Luxemburg norm.",
+      "dependencies": "The infimum comes from Mathlib's conditionally complete real order, with nonemptiness supplied by scaled membership and convexity for sums. The fixed Blueprint gives the same formula in Definition 1.2.",
+      "hypotheses": "Each member has at least one admissible scale by definition. Closure under sums gives a scale for every sum in the target, and zero is a lower bound of each scale set.",
+      "nonvacuity": "At p identically one and f identically one, the modular equals 1/scale. The positive admissible scales are exactly [1,∞), yielding norm one.",
+      "quantifiers": "The same real infimum construction applies to every one of the three members, three pair sums, and one triple sum at the chosen exponent.",
+      "scope_and_credit": "The manuscript makes explicit the Luxemburg convention used to interpret Problem 3. The survey's introductory paragraph refers readers to monograph [6] for the theory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero entry reduces the comparison to equality by the zero norm and pointwise addition. The universal comparison also includes repeated elements and pairs whose sum vanishes.",
+      "clause": "hornich-hlawka-inequality",
+      "conclusion": "The three pair norms are at most the three individual norms plus the triple-sum norm. This is equation (2.2) with its sides exchanged, preserving the direction of the asserted comparison.",
+      "definitions": "Addition is pointwise on representatives, giving the quotient-space sum almost everywhere. Each term uses the Luxemburg norm at that same exponent p.",
+      "dependencies": "Equation (2.2) and its all-triples quantifier are on p. 3, and Problem 3 supplies the exponent and interval on p. 5. The independent Lean check identifies the frozen proposition definitionally with upstream claim.",
+      "hypotheses": "Each of the three variables is a measurable member with an admissible positive scale. The exponent bounds ensure the sums are members by convexity of the integrand.",
+      "nonvacuity": "For the fixed two-valued exponent the refutation tests three explicit, measurable member step functions. The pair norms total 5 and the other four total 2 + 2√2, which is strictly smaller.",
+      "quantifiers": "After choosing any admissible exponent, the target universally quantifies an ordered triple of arbitrary members of its variable-exponent space.",
+      "scope_and_credit": "Marinescu and Niculescu pose the question for the variable-exponent Lebesgue space. The direct TrureTuring refutation of the real assertion also refutes its complex interpretation by the isometric inclusion of real-valued functions. The positive-order Sobolev classification is a distinct question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd4c610e3312ae7e7be2d13611b120e894106fc794c6c270bc8cfa039dd0f752",
+  "repository": "lean4human/L4H-20261209-051728-1EC0-VariableExponentHornichHlawka",
+  "reviewer_operation": "site-review-Ow7BNbsW4x6fBmWoVjv1q8HrOPI7HF5i-6cfGn4NShg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete positive assertion of Problem 3 in arXiv:2407.03278v1 p. 5 comprises the exponent and interval, the variable-exponent Lebesgue space and its norm, and the all-triples comparison in equation (2.2) on p. 3. The audited clauses cover measurable representatives and restriction to the interval, both inclusive exponent endpoints, the power modular and equivalent membership test, the Luxemburg infimum, all seven norm terms and the direction of the comparison. The preprint treats the constant-exponent case separately and states a different Sobolev classification as Problem 4. The frozen manuscript explicitly adopts real-valued representatives and the fixed formal refutation is also a counterexample for complex-valued functions.",
+  "source_digest": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05",
+  "target_id": "proposition"
+}
