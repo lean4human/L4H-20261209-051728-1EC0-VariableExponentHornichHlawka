@@ -24,6 +24,30 @@
           "value": "常指数在 [1,2] 中的勒贝格空间都满足该不等式。问题 3 询问指数随区间上的位置变化时，同一取值范围是否仍足以保证不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint exponents 1 and 2 are allowed and can occur simultaneously on different measurable subsets. The norm of the zero class is zero because every positive scale is admissible, and endpoint modifications of representatives have no effect.",
+        "correspondence": {
+          "conclusion": "For every such exponent and triple, the sum of the three pair-sum Luxemburg norms is at most the sum of the three individual norms and the triple-sum norm.",
+          "correspondence": "The restricted lower integral represents the Lebesgue modular, the explicit admissible-scale predicate agrees with finite modular after rescaling, and sInf yields the Luxemburg norm. Pointwise addition on measurable representatives induces the class sums. The seven Lean terms reproduce equation (2.2).",
+          "definitions": "Use Lebesgue measure restricted to (0,1). The power modular is the integral of the absolute value to the local exponent. The Luxemburg norm takes the infimum of positive scales at which the scaled modular is at most one.",
+          "hypotheses": "The exponent is measurable with 1 ≤ p(t) ≤ 2 on the open interval. For each exponent, the three real-valued measurable members each have a positive scale with modular at most one.",
+          "reviewer": "site-review-Ow7BNbsW4x6fBmWoVjv1q8HrOPI7HF5i-6cfGn4NShg",
+          "scope": "This is the universal positive assertion of Problem 3 for real-valued variable-exponent Lebesgue spaces on (0,1). The real counterexample also applies in the complex interpretation. Problem 4 concerns a separate Sobolev classification.",
+          "source_statement": "Marinescu and Niculescu, arXiv:2407.03278v1, §3, Problem 3 and preceding paragraph, p. 5. Equation (2.2) and the quantifier over every triple are in §2, p. 3."
+        },
+        "dependencies": "The preprint supplies the problem and equation, cites [6] for the space, and gives the constant-exponent result by isometric embedding. The fixed TrureTuring Blueprint spells out the Luxemburg convention. The target uses Mathlib Lebesgue measure, lower integration, real powers, and real infima.",
+        "domains": "The exponent and members have real Borel measurable representatives on ℝ. The exponent bounds and Lebesgue integral are restricted to (0,1). Representatives from the interval extend by constants, and completed measurable classes admit Borel representatives.",
+        "evidence": {
+          "audit_sha256": "dd33532e55d52680ac160fc47ab0a3ab0f501590026deec49e9161853b289f56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd4c610e3312ae7e7be2d13611b120e894106fc794c6c270bc8cfa039dd0f752"
+        },
+        "nonvacuity": "Both constant exponents and the two-valued exponent qualify. Bounded measurable step functions belong to their spaces, and the fixed counterexample supplies three such members with a strict reverse inequality.",
+        "preparer": "site-publication-6f385553d714f62cadf90dd2c86a86313e18d82c",
+        "reviewer": "site-review-Ow7BNbsW4x6fBmWoVjv1q8HrOPI7HF5i-6cfGn4NShg",
+        "source_sha256": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05",
+        "target_digest": "39df095b558e6f14ee3674f39e0a464ab2a562867545ce6eccc20057508eb60c"
+      },
       "source": {
         "authors": [
           "Dan-Ștefan Marinescu",
@@ -35,7 +59,7 @@
         "revision": "6f385553d714f62cadf90dd2c86a86313e18d82c",
         "sha256": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39df095b558e6f14ee3674f39e0a464ab2a562867545ce6eccc20057508eb60c"
     }
   }
