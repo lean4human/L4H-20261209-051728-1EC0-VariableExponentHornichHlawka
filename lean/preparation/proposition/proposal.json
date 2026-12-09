@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with measurable $p\\colon(0,1)\\to[1,2]$",
+      "id": "exponent-domain-and-range",
+      "lean_fragment": "∀ p : ℝ → ℝ, Measurable p → (∀ t ∈ Set.Ioo (0 : ℝ) 1, 1 ≤ p t ∧ p t ≤ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lean uses measurable representatives on $\\mathbb R$ and restricts the exponent bounds and the integral to $(0,1)$. Measurable representatives on the interval extend by constants outside it, and the norm depends only on the almost-everywhere class on the interval.",
+      "id": "representatives",
+      "lean_fragment": "  ∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (|f t / scale| ^ p t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_{p(\\cdot)}(f)=\\int_0^1 |f(t)|^{p(t)}\\,dt",
+      "id": "scaled-modular",
+      "lean_fragment": "noncomputable def variableExponentModular (p f : ℝ → ℝ) (scale : ℝ) : ENNReal :=\n  ∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (|f t / scale| ^ p t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Membership means $\\rho_{p(\\cdot)}(f/\\lambda)<\\infty$ for some $\\lambda>0$, equivalently $\\rho_{p(\\cdot)}(f/\\lambda)\\le1$ at some positive scale.",
+      "id": "membership",
+      "lean_fragment": "def variableExponentInLp (p f : ℝ → ℝ) : Prop :=\n  Measurable f ∧ ∃ scale : ℝ, 0 < scale ∧ variableExponentModular p f scale ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|f\\|_{p(\\cdot)}=\\inf\\{\\lambda>0:\\rho_{p(\\cdot)}(f/\\lambda)\\le 1\\}.",
+      "id": "luxemburg-norm",
+      "lean_fragment": "noncomputable def variableExponentLuxemburgNorm (p f : ℝ → ℝ) : ℝ :=\n  sInf {scale : ℝ | 0 < scale ∧ variableExponentModular p f scale ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "That is, for every such $p$ and all $f,g,h\\in L^{p(\\cdot)}(0,1)$, does the following inequality hold?\n\n$$\n\\|f+g\\|_{p(\\cdot)}+\\|g+h\\|_{p(\\cdot)}+\\|h+f\\|_{p(\\cdot)}\n\\le \\|f\\|_{p(\\cdot)}+\\|g\\|_{p(\\cdot)}+\\|h\\|_{p(\\cdot)}+\\|f+g+h\\|_{p(\\cdot)}.\n$$",
+      "id": "hornich-hlawka-inequality",
+      "lean_fragment": "    ∀ f g h : ℝ → ℝ, variableExponentInLp p f → variableExponentInLp p g →\n      variableExponentInLp p h →\n        variableExponentLuxemburgNorm p (f + g) + variableExponentLuxemburgNorm p (g + h) +\n          variableExponentLuxemburgNorm p (h + f) ≤\n        variableExponentLuxemburgNorm p f + variableExponentLuxemburgNorm p g +\n          variableExponentLuxemburgNorm p h + variableExponentLuxemburgNorm p (f + g + h)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f385553d714f62cadf90dd2c86a86313e18d82c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the universal norm inequality using real measurable representatives, the Lebesgue modular on (0,1), and the Luxemburg norm. The independently compiled refutation exhibits a two-valued exponent and three step functions.",
+      "credit": "Dan-Ștefan Marinescu and Constantin P. Niculescu pose Problem 3 in arXiv:2407.03278v1, dated 3 July 2024. Their §2 supplies the norm inequality and §3 cites Diening, Harjulehto, Hästö and Růžička for the variable-exponent spaces. The pinned TrureTuring declaration D5.S3.Geometry.VariableExponentHornichHlawka.result supplies the later formal refutation.",
+      "motivation": "The survey shows that the constant-exponent spaces with exponent in [1,2] satisfy the inequality by isometric embedding into L¹. Problem 3 asks whether the same pointwise range suffices when the exponent varies.",
+      "statement": "Is every variable-exponent Lebesgue space $L^{p(\\cdot)}(0,1)$ with measurable $p\\colon(0,1)\\to[1,2]$ a Hornich–Hlawka space for its Luxemburg norm? That is, for every such $p$ and all $f,g,h\\in L^{p(\\cdot)}(0,1)$, does the following inequality hold?\n\n$$\n\\|f+g\\|_{p(\\cdot)}+\\|g+h\\|_{p(\\cdot)}+\\|h+f\\|_{p(\\cdot)}\n\\le \\|f\\|_{p(\\cdot)}+\\|g\\|_{p(\\cdot)}+\\|h\\|_{p(\\cdot)}+\\|f+g+h\\|_{p(\\cdot)}.\n$$",
+      "title": "Marinescu–Niculescu Problem 3 on the Hornich–Hlawka inequality in variable-exponent Lebesgue spaces"
+    },
+    "zh": {
+      "contribution": "目标用实值可测代表元、区间 (0,1) 上的勒贝格模量和 Luxemburg 范数表达全称不等式。独立编译的否证给出了取两个值的指数和三个阶梯函数。",
+      "credit": "Dan-Ștefan Marinescu 与 Constantin P. Niculescu 在 2024 年 7 月 3 日的 arXiv:2407.03278v1 提出问题 3。第 2 节给出范数不等式，第 3 节引用 Diening、Harjulehto、Hästö 与 Růžička 关于变指数空间的专著。后续形式化否证来自固定版本的 TrureTuring 声明 D5.S3.Geometry.VariableExponentHornichHlawka.result。",
+      "motivation": "综述利用到 L¹ 的等距嵌入说明常指数在 [1,2] 中的勒贝格空间满足不等式。问题 3 询问指数随位置变化时，同一取值范围是否仍然足够。",
+      "statement": "设 $p\\colon(0,1)\\to[1,2]$ 可测。赋予 Luxemburg 范数的变指数勒贝格空间 $L^{p(\\cdot)}(0,1)$ 是否总是 Hornich–Hlawka 空间？也就是说，对每个这样的 $p$ 以及任意 $f,g,h\\in L^{p(\\cdot)}(0,1)$，下式是否成立？\n\n$$\n\\|f+g\\|_{p(\\cdot)}+\\|g+h\\|_{p(\\cdot)}+\\|h+f\\|_{p(\\cdot)}\n\\le \\|f\\|_{p(\\cdot)}+\\|g\\|_{p(\\cdot)}+\\|h\\|_{p(\\cdot)}+\\|f+g+h\\|_{p(\\cdot)}.\n$$",
+      "title": "Marinescu–Niculescu 问题 3：变指数勒贝格空间中的 Hornich–Hlawka 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-051728-1EC0-VariableExponentHornichHlawka",
+  "review_scope": {
+    "boundary_cases": "The endpoint exponents 1 and 2 are allowed and can occur simultaneously on different measurable subsets. The norm of the zero class is zero because every positive scale is admissible, and endpoint modifications of representatives have no effect.",
+    "correspondence": {
+      "conclusion": "For every such exponent and triple, the sum of the three pair-sum Luxemburg norms is at most the sum of the three individual norms and the triple-sum norm.",
+      "correspondence": "The restricted lower integral represents the Lebesgue modular, the explicit admissible-scale predicate agrees with finite modular after rescaling, and sInf yields the Luxemburg norm. Pointwise addition on measurable representatives induces the class sums. The seven Lean terms reproduce equation (2.2).",
+      "definitions": "Use Lebesgue measure restricted to (0,1). The power modular is the integral of the absolute value to the local exponent. The Luxemburg norm takes the infimum of positive scales at which the scaled modular is at most one.",
+      "hypotheses": "The exponent is measurable with 1 ≤ p(t) ≤ 2 on the open interval. For each exponent, the three real-valued measurable members each have a positive scale with modular at most one.",
+      "reviewer": "site-review-Ow7BNbsW4x6fBmWoVjv1q8HrOPI7HF5i-6cfGn4NShg",
+      "scope": "This is the universal positive assertion of Problem 3 for real-valued variable-exponent Lebesgue spaces on (0,1). The real counterexample also applies in the complex interpretation. Problem 4 concerns a separate Sobolev classification.",
+      "source_statement": "Marinescu and Niculescu, arXiv:2407.03278v1, §3, Problem 3 and preceding paragraph, p. 5. Equation (2.2) and the quantifier over every triple are in §2, p. 3."
+    },
+    "dependencies": "The preprint supplies the problem and equation, cites [6] for the space, and gives the constant-exponent result by isometric embedding. The fixed TrureTuring Blueprint spells out the Luxemburg convention. The target uses Mathlib Lebesgue measure, lower integration, real powers, and real infima.",
+    "domains": "The exponent and members have real Borel measurable representatives on ℝ. The exponent bounds and Lebesgue integral are restricted to (0,1). Representatives from the interval extend by constants, and completed measurable classes admit Borel representatives.",
+    "nonvacuity": "Both constant exponents and the two-valued exponent qualify. Bounded measurable step functions belong to their spaces, and the fixed counterexample supplies three such members with a strict reverse inequality.",
+    "preparer": "site-publication-6f385553d714f62cadf90dd2c86a86313e18d82c",
+    "reviewer": "site-review-Ow7BNbsW4x6fBmWoVjv1q8HrOPI7HF5i-6cfGn4NShg",
+    "source_sha256": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05",
+    "target_digest": "39df095b558e6f14ee3674f39e0a464ab2a562867545ce6eccc20057508eb60c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dan-Ștefan Marinescu",
+      "Constantin P. Niculescu"
+    ],
+    "locator": "arXiv:2407.03278v1, §3, Problem 3 and its introductory paragraph, printed and PDF p. 5. See §2, (2.2), p. 3 for the inequality.",
+    "path": "README.md",
+    "prior_credit": "The survey establishes the constant-exponent case in §3 via the isometric embedding into L¹(0,1) and Corollary 1. TrureTuring refutes the full assertion for the Luxemburg norm at 837f9c718ae0607cf45876459311ba4677717d22 in D5.S3.Geometry.VariableExponentHornichHlawka.result. Its exponent takes the values 1 and 2, and three real step functions give a strict violation.",
+    "revision": "6f385553d714f62cadf90dd2c86a86313e18d82c",
+    "sha256": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05"
+  },
+  "source_digest": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05",
+  "sources": {
+    "README.md": {
+      "sha256": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Measure.Lebesgue.Basic\nimport Mathlib.MeasureTheory.Integral.Lebesgue.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen MeasureTheory\n\n/-- The modular of the scaled real function `f / scale` on `(0, 1)`. -/\nnoncomputable def variableExponentModular (p f : ℝ → ℝ) (scale : ℝ) : ENNReal :=\n  ∫⁻ t in Set.Ioo (0 : ℝ) 1, ENNReal.ofReal (|f t / scale| ^ p t)\n\n/-- The Luxemburg norm on the variable-exponent Lebesgue space. -/\nnoncomputable def variableExponentLuxemburgNorm (p f : ℝ → ℝ) : ℝ :=\n  sInf {scale : ℝ | 0 < scale ∧ variableExponentModular p f scale ≤ 1}\n\n/-- Membership of a measurable representative in `L^{p(·)}(0, 1)`. -/\ndef variableExponentInLp (p f : ℝ → ℝ) : Prop :=\n  Measurable f ∧ ∃ scale : ℝ, 0 < scale ∧ variableExponentModular p f scale ≤ 1\n\n/-- Marinescu–Niculescu, arXiv:2407.03278v1, §3, Problem 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℝ → ℝ, Measurable p → (∀ t ∈ Set.Ioo (0 : ℝ) 1, 1 ≤ p t ∧ p t ≤ 2) →\n    ∀ f g h : ℝ → ℝ, variableExponentInLp p f → variableExponentInLp p g →\n      variableExponentInLp p h →\n        variableExponentLuxemburgNorm p (f + g) + variableExponentLuxemburgNorm p (g + h) +\n          variableExponentLuxemburgNorm p (h + f) ≤\n        variableExponentLuxemburgNorm p f + variableExponentLuxemburgNorm p g +\n          variableExponentLuxemburgNorm p h + variableExponentLuxemburgNorm p (f + g + h)\n",
+    "state": "preparing",
+    "target_digest": "39df095b558e6f14ee3674f39e0a464ab2a562867545ce6eccc20057508eb60c"
+  },
+  "target_id": "proposition"
+}
