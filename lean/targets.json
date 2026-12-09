@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-051728-1EC0-VariableExponentHornichHlawka",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is every variable-exponent Lebesgue space $L^{p(\\cdot)}(0,1)$ with measurable $p\\colon(0,1)\\to[1,2]$ a Hornich–Hlawka space for its Luxemburg norm? That is, for every such $p$ and all $f,g,h\\in L^{p(\\cdot)}(0,1)$, does the following inequality hold?\n\n$$\n\\|f+g\\|_{p(\\cdot)}+\\|g+h\\|_{p(\\cdot)}+\\|h+f\\|_{p(\\cdot)}\n\\le \\|f\\|_{p(\\cdot)}+\\|g\\|_{p(\\cdot)}+\\|h\\|_{p(\\cdot)}+\\|f+g+h\\|_{p(\\cdot)}.\n$$",
+          "title": "Marinescu–Niculescu Problem 3 on the Hornich–Hlawka inequality in variable-exponent Lebesgue spaces",
+          "value": "The constant-exponent spaces satisfy the inequality for every exponent in [1,2]. Problem 3 asks whether this same range suffices when the exponent varies across the interval."
+        },
+        "zh": {
+          "statement": "设 $p\\colon(0,1)\\to[1,2]$ 可测。赋予 Luxemburg 范数的变指数勒贝格空间 $L^{p(\\cdot)}(0,1)$ 是否总是 Hornich–Hlawka 空间？也就是说，对每个这样的 $p$ 以及任意 $f,g,h\\in L^{p(\\cdot)}(0,1)$，下式是否成立？\n\n$$\n\\|f+g\\|_{p(\\cdot)}+\\|g+h\\|_{p(\\cdot)}+\\|h+f\\|_{p(\\cdot)}\n\\le \\|f\\|_{p(\\cdot)}+\\|g\\|_{p(\\cdot)}+\\|h\\|_{p(\\cdot)}+\\|f+g+h\\|_{p(\\cdot)}.\n$$",
+          "title": "Marinescu–Niculescu 问题 3：变指数勒贝格空间中的 Hornich–Hlawka 不等式",
+          "value": "常指数在 [1,2] 中的勒贝格空间都满足该不等式。问题 3 询问指数随区间上的位置变化时，同一取值范围是否仍足以保证不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dan-Ștefan Marinescu",
+          "Constantin P. Niculescu"
+        ],
+        "locator": "arXiv:2407.03278v1, §3, Problem 3 and its introductory paragraph, printed and PDF p. 5. See §2, (2.2), p. 3 for the inequality.",
+        "path": "README.md",
+        "prior_credit": "The survey establishes the constant-exponent case in §3 via the isometric embedding into L¹(0,1) and Corollary 1. TrureTuring refutes the full assertion for the Luxemburg norm at 837f9c718ae0607cf45876459311ba4677717d22 in D5.S3.Geometry.VariableExponentHornichHlawka.result. Its exponent takes the values 1 and 2, and three real step functions give a strict violation.",
+        "revision": "6f385553d714f62cadf90dd2c86a86313e18d82c",
+        "sha256": "f134df2611b31d19c1119cee84c0a8ec650f0901372f23cd4f9531a83f915d05"
+      },
+      "state": "preparing",
+      "target_digest": "39df095b558e6f14ee3674f39e0a464ab2a562867545ce6eccc20057508eb60c"
+    }
+  }
 }
